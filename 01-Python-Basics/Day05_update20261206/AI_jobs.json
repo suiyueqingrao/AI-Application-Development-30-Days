@@ -1,0 +1,68 @@
+[
+    {
+        "name": "AI应用开发工程师",
+        "salary": 15000,
+        "city": "北京",
+        "skills": [
+            "Python",
+            "LLM API"
+        ]
+    },
+    {
+        "name": "Agent开发工程师",
+        "salary": 13000,
+        "city": "深圳",
+        "skills": [
+            "Python",
+            "Agent"
+        ]
+    },
+    {
+        "name": "RAG开发工程师",
+        "salary": 12000,
+        "city": "杭州",
+        "skills": [
+            "Python",
+            "RAG"
+        ]
+    },
+    {
+        "name": "2",
+        "salary": 2,
+        "city": "2",
+        "skills": [
+            "2",
+            "2",
+            "1",
+            "q"
+        ]
+    },
+    {
+        "name": "2",
+        "salary": 2,
+        "city": "2",
+        "skills": [
+            "2",
+            "2",
+            "q"
+        ]
+    },
+    {
+        "name": "1",
+        "salary": 1,
+        "city": "1",
+        "skills": [
+            "1",
+            "1"
+        ]
+    },
+    {
+        "name": "1",
+        "salary": 1,
+        "city": "1",
+        "skills": [
+            "1",
+            "1"
+        ]
+    }
+]

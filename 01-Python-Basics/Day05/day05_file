@@ -1,0 +1,191 @@
+#任务2：实现岗位管理功能（35分钟）
+class AIJob:
+    #初始化AIJob类
+    def __init__(self, name, salary, city, skills):
+        self.name = name
+        self.salary = salary
+        self.city = city
+        self.skills = skills
+    def introduce(self):
+            print(f"岗位名称：{self.name}")
+            print(f"岗位薪资：{self.salary}")
+            print(f"工作城市：{self.city}")
+            print(f"需求技术：{self.skills}")
+    def calculate_yearly_salary(self, months):
+            return self.salary * months
+    def update_salary(self, new_salary):
+            self.salary = new_salary
+    def to_dict(self):
+         return{
+              "name": self.name,
+              "salary": self.salary,
+              "city": self.city,
+              "skills": self.skills
+         }
+
+class JobManagementSystem:
+    def __init__(self, AI_jobs):
+        self.AI_jobs = AI_jobs
+    #列表AIJob对象转换为列表字典
+    def to_dict_list(self):
+        #to_dict函数没有加()
+        #  return [job.to_dict for job in self.AI_jobs]
+         return [job.to_dict() for job in self.AI_jobs]
+    #添加新的 AI 岗位
+    def add_job(self, new_job):
+        self.AI_jobs.append(new_job)
+        print("已添加成功")
+    #展示所有岗位
+    # def show_jobs(self):
+    #     n = 1
+    #     for job in self.AI_jobs:
+    #         print(n)
+    #         job.introduce()
+    #         n = n + 1
+    #用enumerate来简化程序
+    def show_jobs(self):
+        for n, job in enumerate(self.AI_jobs, start=1):
+            print(n)
+            job.introduce()
+    #根据岗位名称查询
+    def search_job(self, name):
+        for job in self.AI_jobs:
+            if job.name == name:
+                print("岗位存在")
+                job.introduce()
+                return job
+        print("岗位不存在")
+        return None
+    #修改指定岗位薪资
+    # def update_job(self, name, salary):
+
+    #     for job in self.AI_jobs:
+    #          if job.name == name:     
+    #             job.salary = salary
+    #             print("岗位存在")
+    #             job.introduce()
+    #             return job
+    #     print("岗位不存在")
+    #     return None
+    #调用update_salary(self, new_salary)
+    def update_job(self, name, salary):
+        for job in self.AI_jobs:
+             if job.name == name:     
+                job.update_salary(salary)
+                print("岗位存在")
+                job.introduce()
+                return job
+        print("岗位不存在")
+        return None
+    #删除指定岗位
+    def delete_job(self, name):
+        flag = False
+        for job in self.AI_jobs:
+             if job.name == name:
+                  flag = True
+                  print("岗位存在")
+                  self.AI_jobs.remove(job)
+                  print(name, "已删除")
+        if flag == False:
+            print("岗位不存在")
+
+AI_jobs = [
+    AIJob("AI应用开发工程师", 15000, "北京", ["Python", "LLM API"]),
+    AIJob("Agent开发工程师", 13000, "深圳", ["Python", "Agent"]),
+    AIJob("RAG开发工程师", 12000, "杭州", ["Python", "RAG"])
+]
+AIJobs = JobManagementSystem(AI_jobs)
+print("添加新的 AI 岗位：")
+new_job = AIJob("AI数据工程师", 15000, "北京", ["Python", "SQL"])
+
+AIJobs.add_job(new_job)
+print("\n展示所有岗位：")
+AIJobs.show_jobs()
+print("\n根据岗位名称查询：")
+AIJobs.search_job("AI应用开发工程师")
+print("\n修改指定岗位薪资：")
+AIJobs.update_job("AI应用开发工程师", 14000)
+print("\n删除指定岗位：")
+AIJobs.delete_job("Agent开发工程师")
+AIJobs.show_jobs()
+
+# 任务3：JSON数据持久化（25分钟）
+# 创建 AI_jobs.json 文件。
+# 完成以下要求：
+
+# 注意：JSON 不能直接保存 Python 对象，需要先将对象转换为字典，再保存。
+from pathlib import Path
+import json
+job = AIJob("AI数据工程师", 15000, "北京", ["Python", "SQL"])
+job_data = {
+    "name": job.name,
+    "salary": job.salary,
+    "city": job.city,
+    "skills": job.skills
+}
+# 1. 使用 json.dump() 保存岗位数据。
+# 3. 使用 ensure_ascii=False 保留中文。
+# load_jobs()：负责读取 JSON，并将字典转换成 AIJob 对象。
+# 2. 使用 json.load() 读取岗位数据。
+filePath = Path(__file__).parent / "AI_jobs.json"
+def load_jobs(filePath):
+    with open(filePath, "r", encoding = "utf-8") as file:
+        job_data = json.load(file)
+        # print(job_data)
+        #用字典 `job_data` 里面所有键值对，展开成参数传给 AIJob 这个类 / 函数，创建一个任务对象
+        #报错，因为job_data是列表字典，我是要把每个字典创建为AIJob类
+        # return [AIJob(**job_data) for job in job_data]
+                # jobs_list = [AIJob(**job) for job in job_data]拆解为for循环
+        # jobs_list = []
+        # for job in job_data:
+        #     job_opt = AIJob(**job)
+        #     jobs_list.append(job_opt)
+        # return [AIJob(**job) for job in job_data]
+    return [AIJob(**job) for job in job_data]
+# save_jobs()：负责将 AIJob 对象转换成字典，并保存到 JSON。
+def save_jobs(filePath, job_list_obs):
+    with open(filePath, "w", encoding="utf-8") as file:
+        #AIJob对象转换成字典
+        job_data = job_list_obs.to_dict_list()
+        # print(job_data)
+        #把岗位数据保存到JSON文件中
+        json.dump(job_data, file, ensure_ascii=False, indent=4)
+
+# 4. 程序启动时自动加载已有岗位数据。
+#测试错误，之前会用AI_jobs_obj来遍历数据是不对的
+# print("job_data的类型：", type(job_data))
+# print("job_data的长度：", len(job_data))
+# print("job_data的内容：", job_data)
+AI_job_obj = [AIJob(**job_data)]
+AI_jobs_obj = JobManagementSystem(AI_job_obj)
+for n, job in enumerate(AI_jobs, start=1):
+    print(f"第{n}个岗位")
+    job.introduce()    
+# 5. 添加、修改、删除岗位后自动保存。
+#添加岗位
+print("添加岗位：")
+new_job = AIJob("AI数据评测", 13000, "深圳", ["SQL", "Python"])
+#应该传AIJob对象到add_job()方法中，而不是传AIJob对象列表到add_job()中
+# AI_jobs_obj.add_job(AI_job_obj)
+AI_jobs_obj.add_job(new_job)
+AI_jobs_obj.show_jobs()
+print("保存到JSON文件中并读取")
+save_jobs(filePath, AI_jobs_obj)
+job_json = JobManagementSystem(load_jobs(filePath))
+job_json.show_jobs()
+#修改岗位薪资
+print("\n修改岗位薪资：")
+AI_jobs_obj.update_job("AI数据评测", 14500)
+AI_jobs_obj.show_jobs()
+save_jobs(filePath, AI_jobs_obj)
+job_json = JobManagementSystem(load_jobs(filePath))
+job_json.show_jobs()
+#删除岗位
+print("删除岗位：")
+AI_jobs_obj.delete_job("AI数据评测")
+AI_jobs_obj.show_jobs()
+save_jobs(filePath, AI_jobs_obj)
+job_json = JobManagementSystem(load_jobs(filePath))
+job_json.show_jobs()
+
+
